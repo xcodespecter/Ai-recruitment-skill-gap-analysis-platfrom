@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireSense AI | Recruitment Platform</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">H</div>
+            <span>HireSense<span class="brand-ai"> AI</span></span>
+        </div>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-item" data-page="resume">
+                <span>▤</span> Resume Analysis
+            </button>
+
+            <button class="nav-item" data-page="jobs">
+                <span>⌕</span> Job Recommendations
+            </button>
+
+            <button class="nav-item" data-page="skills">
+                <span>◈</span> Skill Gap Analysis
+            </button>
+
+            <button class="nav-item" data-page="reports">
+                <span>▥</span> Reports
+            </button>
+        </nav>
+
+        <div class="sidebar-label account-label">ACCOUNT</div>
+
+        <nav class="navigation">
+            <button class="nav-item" data-page="profile">
+                <span>◉</span> My Profile
+            </button>
+
+            <button class="nav-item" id="logoutBtn">
+                <span>↪</span> Logout
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-icon">?</div>
+            <div>
+                <strong>Need help?</strong>
+                <p>Contact our support team.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Pages / Dashboard</p>
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-btn" id="notificationBtn">♧</button>
+
+                <div class="user-profile">
+                    <div class="avatar">SS</div>
+                    <div>
+                        <strong>Souvik Singha</strong>
+                        <small>Candidate</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-section">
+                <div>
+                    <h1>Welcome back, Souvik! 👋</h1>
+                    <p>Track your recruitment journey and improve your skills.</p>
+                </div>
+
+                <button class="primary-btn" data-goto="resume">
+                    + Analyze Resume
+                </button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Resume Score</span>
+                        <span class="stat-icon purple">▤</span>
+                    </div>
+                    <h2 id="statScore">78%</h2>
+                    <p class="positive">↑ 8% improvement</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Skills Identified</span>
+                        <span class="stat-icon blue">◈</span>
+                    </div>
+                    <h2 id="statSkills">12</h2>
+                    <p>Technical skills detected</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Job Matches</span>
+                        <span class="stat-icon orange">⌕</span>
+                    </div>
+                    <h2>08</h2>
+                    <p>Suitable job opportunities</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Skills To Improve</span>
+                        <span class="stat-icon red">↗</span>
+                    </div>
+                    <h2 id="statGaps">04</h2>
+                    <p>Skills required for your target job</p>
+                </div>
+
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+
+                <div class="panel resume-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Resume Analysis</h3>
+                            <p>Latest resume performance</p>
+                        </div>
+                        <span class="status-badge">Analyzed</span>
+                    </div>
+
+                    <div class="score-area">
+                        <div class="score-circle">
+                            <div>
+                                <strong id="dashboardScore">78%</strong>
+                                <small>Match Score</small>
+                            </div>
+                        </div>
+
+                        <div class="score-description">
+                            <h3>Good Profile!</h3>
+                            <p>Your profile matches several job requirements. Improve your missing skills to increase your chances.</p>
+                            <button class="text-btn" data-goto="skills">View skill gaps →</button>
+                        </div>
+                    </div>
+
+                    <div class="skill-list">
+                        <div class="skill-heading">
+                            <strong>Detected Skills</strong>
+                            <span>5 displayed</span>
+                        </div>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>Excel</span>
+                            <span>HTML</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel activity-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Skill Overview</h3>
+                            <p>Your current skill development</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div><span>Python</span><strong>85%</strong></div>
+                        <div class="progress-track"><div class="progress-fill purple-fill" style="width:85%"></div></div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div><span>SQL</span><strong>75%</strong></div>
+                        <div class="progress-track"><div class="progress-fill blue-fill" style="width:75%"></div></div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div><span>Excel</span><strong>90%</strong></div>
+                        <div class="progress-track"><div class="progress-fill green-fill" style="width:90%"></div></div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div><span>Power BI</span><strong>35%</strong></div>
+                        <div class="progress-track"><div class="progress-fill orange-fill" style="width:35%"></div></div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div><span>Statistics</span><strong>40%</strong></div>
+                        <div class="progress-track"><div class="progress-fill red-fill" style="width:40%"></div></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Recommended Jobs -->
+            <div class="panel jobs-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recommended Jobs</h3>
+                        <p>Opportunities based on your profile</p>
+                    </div>
+                    <button class="text-btn" data-goto="jobs">View all →</button>
+                </div>
+
+                <div class="job-grid">
+
+                    <div class="job-card">
+                        <div class="company-logo">D</div>
+                        <h4>Junior Data Analyst</h4>
+                        <p>DataTech Solutions</p>
+                        <div class="job-details">Kolkata · Full Time</div>
+                        <div class="job-bottom">
+                            <span class="match-label">85% Match</span>
+                            <button class="small-btn" data-goto="jobs">View Job</button>
+                        </div>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="company-logo blue-logo">T</div>
+                        <h4>SQL Developer</h4>
+                        <p>TechNova Systems</p>
+                        <div class="job-details">Remote · Full Time</div>
+                        <div class="job-bottom">
+                            <span class="match-label">78% Match</span>
+                            <button class="small-btn" data-goto="jobs">View Job</button>
+                        </div>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="company-logo orange-logo">A</div>
+                        <h4>MIS Executive</h4>
+                        <p>Analytics Hub</p>
+                        <div class="job-details">Salt Lake · Full Time</div>
+                        <div class="job-bottom">
+                            <span class="match-label">72% Match</span>
+                            <button class="small-btn" data-goto="jobs">View Job</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Resume Analysis Page -->
+        <section class="page" id="resume">
+
+            <div class="page-intro">
+                <h1>AI Resume Analysis</h1>
+                <p>Upload your resume to extract skills and check your job compatibility.</p>
+            </div>
+
+            <div class="panel upload-panel">
+                <h3>Upload Your Resume</h3>
+                <p>Supported format: PDF (Maximum 5 MB)</p>
+
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-symbol">↑</div>
+                    <h3>Drag and drop your resume here</h3>
+                    <p>or click below to browse files</p>
+
+                    <input type="file" id="resumeInput" accept=".pdf" hidden>
+
+                    <button class="primary-btn" id="browseBtn">Browse Resume</button>
+
+                    <div id="fileName" class="file-name">No file selected</div>
+                </div>
+
+                <div class="upload-actions">
+                    <button class="primary-btn" id="analyzeBtn">Analyze Resume with AI →</button>
+                </div>
+
+                <div id="analysisStatus" class="analysis-status"></div>
+            </div>
+
+            <div class="panel results-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Analysis Results</h3>
+                        <p>Your resume analysis summary</p>
+                    </div>
+                    <span class="status-badge">Demo Results</span>
+                </div>
+
+                <div class="result-summary">
+                    <div>
+                        <span class="muted">Job Compatibility</span>
+                        <h1 id="resultScore">78%</h1>
+                    </div>
+                    <div>
+                        <span class="muted">Skills Found</span>
+                        <h1 id="resultSkills">12</h1>
+                    </div>
+                    <div>
+                        <span class="muted">Missing Skills</span>
+                        <h1 id="resultGaps">04</h1>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Job Recommendations -->
+        <section class="page" id="jobs">
+            <div class="page-intro">
+                <h1>Job Recommendations</h1>
+                <p>Find suitable opportunities based on your skills.</p>
+            </div>
+
+            <div class="panel">
+                <input type="text" id="jobSearch" class="search-input" placeholder="Search jobs or companies...">
+
+                <div id="allJobs" class="job-grid">
+
+                    <div class="job-card searchable-job">
+                        <div class="company-logo">D</div>
+                        <h4>Junior Data Analyst</h4>
+                        <p>DataTech Solutions</p>
+                        <div class="job-details">Kolkata · Fresher · Full Time</div>
+                        <div class="job-bottom">
+                            <span class="match-label">85% Match</span>
+                            <button class="small-btn apply-btn">Apply Now</button>
+                        </div>
+                    </div>
+
+                    <div class="job-card searchable-job">
+                        <div class="company-logo blue-logo">T</div>
+                        <h4>SQL Developer</h4>
+                        <p>TechNova Systems</p>
+                        <div class="job-details">Remote · Fresher · Full Time</div>
+                        <div class="job-bottom">
+                            <span class="match-label">78% Match</span>
+                            <button class="small-btn apply-btn">Apply Now</button>
+                        </div>
+                    </div>
+
+                    <div class="job-card searchable-job">
+                        <div class="company-logo orange-logo">A</div>
+                        <h4>MIS Executive</h4>
+                        <p>Analytics Hub</p>
+                        <div class="job-details">Salt Lake · Fresher · Full Time</div>
+                        <div class="job-bottom">
+                            <span class="match-label">72% Match</span>
+                            <button class="small-btn apply-btn">Apply Now</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill Gap Analysis -->
+        <section class="page" id="skills">
+            <div class="page-intro">
+                <h1>Skill Gap Analysis</h1>
+                <p>Identify missing skills and improve your career readiness.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Data Analyst Skill Requirements</h3>
+                        <p>Illustrative comparison of your skills against job requirements</p>
+                    </div>
+                </div>
+
+                <div class="gap-list">
+
+                    <div class="gap-item">
+                        <div><strong>Python</strong><span class="good-text">Strong</span></div>
+                        <div class="progress-track"><div class="progress-fill green-fill" style="width:85%"></div></div>
+                    </div>
+
+                    <div class="gap-item">
+                        <div><strong>SQL</strong><span class="good-text">Good</span></div>
+                        <div class="progress-track"><div class="progress-fill blue-fill" style="width:75%"></div></div>
+                    </div>
+
+                    <div class="gap-item">
+                        <div><strong>Power BI</strong><span class="gap-text">Needs Improvement</span></div>
+                        <div class="progress-track"><div class="progress-fill orange-fill" style="width:35%"></div></div>
+                    </div>
+
+                    <div class="gap-item">
+                        <div><strong>Statistics</strong><span class="gap-text">Needs Improvement</span></div>
+                        <div class="progress-track"><div class="progress-fill red-fill" style="width:40%"></div></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="panel recommendation-panel">
+                <h3>Recommended Learning Path</h3>
+
+                <div class="learning-item">
+                    <div class="learning-number">01</div>
+                    <div>
+                        <strong>Power BI Fundamentals</strong>
+                        <p>Learn dashboards, data modelling and visualization.</p>
+                    </div>
+                </div>
+
+                <div class="learning-item">
+                    <div class="learning-number">02</div>
+                    <div>
+                        <strong>Statistics for Data Analysis</strong>
+                        <p>Learn averages, probability and data interpretation.</p>
+                    </div>
+                </div>
+
+                <div class="learning-item">
+                    <div class="learning-number">03</div>
+                    <div>
+                        <strong>Build a Data Analyst Project</strong>
+                        <p>Apply your skills to a real-world dataset.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports -->
+        <section class="page" id="reports">
+            <div class="page-intro">
+                <h1>Reports & Analytics</h1>
+                <p>Review your recruitment and skill development summary.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><span>Total Skills</span><h2>12</h2></div>
+                <div class="stat-card"><span>Matched Jobs</span><h2>08</h2></div>
+                <div class="stat-card"><span>Skill Gaps</span><h2>04</h2></div>
+                <div class="stat-card"><span>Resume Score</span><h2>78%</h2></div>
+            </div>
+
+            <div class="panel">
+                <h3>Skill Development Summary</h3>
+                <p class="muted">Your current progress across identified skills.</p>
+                <div class="progress-item">
+                    <div><span>Python</span><strong>85%</strong></div>
+                    <div class="progress-track"><div class="progress-fill purple-fill" style="width:85%"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div><span>SQL</span><strong>75%</strong></div>
+                    <div class="progress-track"><div class="progress-fill blue-fill" style="width:75%"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div><span>Power BI</span><strong>35%</strong></div>
+                    <div class="progress-track"><div class="progress-fill orange-fill" style="width:35%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile -->
+        <section class="page" id="profile">
+            <div class="page-intro">
+                <h1>My Profile</h1>
+                <p>Manage your candidate information.</p>
+            </div>
+
+            <div class="panel profile-panel">
+                <div class="avatar large-avatar">SS</div>
+                <h2>Souvik Singha</h2>
+                <p class="muted">B.Tech Computer Science Engineering</p>
+
+                <div class="profile-details">
+                    <div><strong>Email</strong><span>souvik@example.com</span></div>
+                    <div><strong>Location</strong><span>Kolkata, West Bengal</span></div>
+                    <div><strong>Experience</strong><span>Fresher</span></div>
+                    <div><strong>Target Role</strong><span>Data Analyst</span></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 HireSense AI. AI Recruitment & Skill-Gap Analysis Platform.
+        </footer>
+
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
